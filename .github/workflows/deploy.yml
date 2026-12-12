@@ -16,7 +16,9 @@ jobs:
           node-version: 20
           cache: npm
 
-      - run: npm ci
+      # npm ci 对 lock 文件与 npm 版本过于敏感(Windows 本地生成、Linux CI 校验),
+      # 用 npm install 就地解析并自动修正 lock
+      - run: npm install
 
       # 上游更新可能附带新的数据库迁移,部署前必须先应用
       - name: Apply D1 migrations
