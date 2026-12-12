@@ -250,7 +250,10 @@ export async function backfillConnection(
   try {
     branches = (await fetchBranches(connection, token)).slice(0, MAX_BRANCHES);
   } catch (error) {
-    console.error("vcs backfill: failed to list branches", error);
+    console.error(
+      "vcs backfill: failed to list branches: " +
+        (error instanceof Error ? error.message : String(error)),
+    );
     return DEGRADED;
   }
 
