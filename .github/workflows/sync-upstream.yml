@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 jobs:
   sync:
@@ -17,17 +16,20 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Merge upstream
+      # 把上游 main 的精确快照镜像到本仓库的 upstream 分支。
+      # 不 merge 进 main:main 只保留本仓库自己的改动,由人工审查后手动合并采纳。
+      # GITHUB_TOKEN 的 push 不会触发其他 workflow,deploy.yml 也只监听 main,不会误部署。
+      - name: Mirror upstream/main into upstream branch
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add upstream https://github.com/danielsyauqi/Seeder.git
           git fetch upstream main
-          git merge upstream/main --no-edit
-          git push origin main
 
-      # GITHUB_TOKEN 的 push 不会触发另一个 workflow,这里手动唤起部署
-      - name: Trigger deploy
-        run: gh workflow run deploy.yml --ref main
-        env:
-          GH_TOKEN: ${{ github.token }}
+          # upstream 分支已存在且与上游一致时跳过,避免无谓推送
+          if git rev-parse --verify -q origin/upstream >/dev/null; then
+            if [ "$(git rev-parse origin/upstream)" = "$(git rev-parse upstream/main)" ]; then
+              echo "上游无更新,跳过"
+              exit 0
+            fi
+          fi
+
+          git push origin "refs/remotes/upstream/main:refs/heads/upstream" --force
