@@ -95,7 +95,7 @@ function mapGitHubCommit(row: GitHubCommitRow): NormalizedCommit {
 async function fetchGitHubBranches(connection: VcsConnection, token: string): Promise<string[]> {
   const url = `${apiBase(connection)}/repos/${connection.owner}/${connection.repo}/branches?per_page=100`;
   const res = await fetch(url, {
-    headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" },
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "User-Agent": "Seeder" },
   });
   if (!res.ok) {
     const body = await res.text().catch(() => "");
@@ -117,7 +117,7 @@ async function fetchGitHubCommitPage(
     `${apiBase(connection)}/repos/${connection.owner}/${connection.repo}/commits` +
     `?sha=${encodeURIComponent(branch)}&per_page=${PER_PAGE}&page=${page}`;
   const res = await fetch(url, {
-    headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" },
+    headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "User-Agent": "Seeder" },
   });
   if (!res.ok) {
     const body = await res.text().catch(() => "");
@@ -160,7 +160,7 @@ function gitlabProjectPath(connection: VcsConnection): string {
 
 async function fetchGitLabBranches(connection: VcsConnection, token: string): Promise<string[]> {
   const url = `${apiBase(connection)}/projects/${gitlabProjectPath(connection)}/repository/branches?per_page=100`;
-  const res = await fetch(url, { headers: { "PRIVATE-TOKEN": token } });
+  const res = await fetch(url, { headers: { "PRIVATE-TOKEN": token, "User-Agent": "Seeder" } });
   if (!res.ok) throw new Error(`GitLab branches fetch failed: ${res.status}`);
   const rows = (await res.json()) as GitLabBranchRow[];
   return rows.map((row) => row.name);
@@ -175,7 +175,7 @@ async function fetchGitLabCommitPage(
   const url =
     `${apiBase(connection)}/projects/${gitlabProjectPath(connection)}/repository/commits` +
     `?ref_name=${encodeURIComponent(branch)}&per_page=${PER_PAGE}&page=${page}`;
-  const res = await fetch(url, { headers: { "PRIVATE-TOKEN": token } });
+  const res = await fetch(url, { headers: { "PRIVATE-TOKEN": token, "User-Agent": "Seeder" } });
   if (!res.ok) throw new Error(`GitLab commits fetch failed: ${res.status}`);
   const rows = (await res.json()) as GitLabCommitRow[];
   return rows.map(mapGitLabCommit);
