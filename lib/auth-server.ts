@@ -11,9 +11,21 @@ import { getDb } from "@/lib/db";
 import { user as userTable, type UserRole } from "@/lib/db/schema";
 
 export const getSession = cache(async () => {
-  return auth.api.getSession({
-    headers: await headers(),
-  });
+  try {
+    return await auth.api.getSession({
+      headers: await headers(),
+    });
+  } catch (error) {
+    // A malformed/stale session cookie (e.g. after a deploy that changed
+    // auth internals or a schema migration) must degrade to "signed out",
+    // never bubble up as a 500. Returning null lets requireSession /
+    // requireViewer redirect to /sign-in, where a fresh cookie is issued.
+    console.error(
+      "auth: getSession failed, treating as signed-out: " +
+        (error instanceof Error ? error.message : String(error)),
+    );
+    return null;
+  }
 });
 
 export async function requireSession() {
