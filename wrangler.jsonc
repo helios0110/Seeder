@@ -4,14 +4,15 @@
 	"name": "seeder",
 	"compatibility_date": "2026-04-30",
 	"compatibility_flags": [
-		"nodejs_compat"
+		"nodejs_compat",
+		"no_handle_cross_request_promise_resolution"
 	],
 	"workers_dev": true,
 	"observability": {
 		"enabled": true
 	},
 	// Per-request CPU ceiling (Workers Paid). Caps worst-case compute per request
-	// so a runaway invocation can't rack up CPU-time cost â€? it's killed instead.
+	// so a runaway invocation can't rack up CPU-time cost --? it's killed instead.
 	// 30s is the Paid default; well above normal page renders (tens of ms).
 	// "limits": {
 	// 	"cpu_ms": 30000
