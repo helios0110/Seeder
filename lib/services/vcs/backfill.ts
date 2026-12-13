@@ -97,7 +97,12 @@ async function fetchGitHubBranches(connection: VcsConnection, token: string): Pr
   const res = await fetch(url, {
     headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" },
   });
-  if (!res.ok) throw new Error(`GitHub branches fetch failed: ${res.status}`);
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    throw new Error(
+      `GitHub branches fetch failed: ${res.status} ${body.slice(0, 300)}`,
+    );
+  }
   const rows = (await res.json()) as GitHubBranchRow[];
   return rows.map((row) => row.name);
 }
@@ -114,7 +119,12 @@ async function fetchGitHubCommitPage(
   const res = await fetch(url, {
     headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" },
   });
-  if (!res.ok) throw new Error(`GitHub commits fetch failed: ${res.status}`);
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    throw new Error(
+      `GitHub commits fetch failed: ${res.status} ${body.slice(0, 300)}`,
+    );
+  }
   const rows = (await res.json()) as GitHubCommitRow[];
   return rows.map(mapGitHubCommit);
 }
