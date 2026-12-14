@@ -179,6 +179,14 @@ import {
   updateTaskStatus,
   updateTaskStatusInputSchema,
 } from "@/lib/services/tasks";
+import {
+  createDailyTask,
+  createDailyTaskInputSchema,
+  deleteDailyTask,
+  deleteDailyTaskInputSchema,
+  updateDailyTask,
+  updateDailyTaskInputSchema,
+} from "@/lib/services/daily";
 import { listCommits, listCommitsForTask, listConnections } from "@/lib/services/vcs";
 import { PROJECT_SWATCHES } from "@/lib/swatches";
 
@@ -650,6 +658,54 @@ function registerWriteTools(server: McpServer, viewer: Viewer) {
       },
     },
     async (args) => runWrite(() => deleteTask(viewer, args)),
+  );
+
+  server.registerTool(
+    "create-daily-task",
+    {
+      title: "Create daily task",
+      description:
+        "Add an item to YOUR day plan (Daily Ops). kind 'adhoc' is a plain item; kind 'project' links it to a project — pass projectId plus linkedTaskId (an existing board task id from list-tasks) to pull that task onto the day, or bindToBoard:true to also create a new card on the project's board. Dates are YYYY-MM-DD. CONFIRM the date, title, and project with the user before calling. Returns the new dailyTaskId.",
+      inputSchema: createDailyTaskInputSchema.shape,
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: false,
+      },
+    },
+    async (args) => runWrite(() => createDailyTask(viewer, args)),
+  );
+
+  server.registerTool(
+    "update-daily-task",
+    {
+      title: "Update daily task",
+      description:
+        "Update ALL editable fields of one of your daily-plan items (title, description, status, priority) and/or move it to another day via plannedDate (YYYY-MM-DD). This REPLACES fields — read the item first with list-daily-tasks and pass the full set, or omitted fields are cleared. The linked board task is never modified. CONFIRM with the user.",
+      inputSchema: updateDailyTaskInputSchema.shape,
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: false,
+        idempotentHint: true,
+      },
+    },
+    async (args) => runWrite(() => updateDailyTask(viewer, args)),
+  );
+
+  server.registerTool(
+    "delete-daily-task",
+    {
+      title: "Delete daily task",
+      description:
+        "Remove one of your daily-plan items from the day plan (the linked board card, if any, survives). CONFIRM with the user — this cannot be undone.",
+      inputSchema: deleteDailyTaskInputSchema.shape,
+      annotations: {
+        readOnlyHint: false,
+        destructiveHint: true,
+        idempotentHint: true,
+      },
+    },
+    async (args) => runWrite(() => deleteDailyTask(viewer, args)),
   );
 
   server.registerTool(
