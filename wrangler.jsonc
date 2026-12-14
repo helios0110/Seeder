@@ -4,8 +4,7 @@
 	"name": "seeder",
 	"compatibility_date": "2026-04-30",
 	"compatibility_flags": [
-		"nodejs_compat",
-		"no_handle_cross_request_promise_resolution"
+		"nodejs_compat"
 	],
 	"workers_dev": true,
 	"observability": {
