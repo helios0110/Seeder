@@ -32,12 +32,6 @@
 			"database_id": "124c1ce7-39b5-41e0-9f6a-5e1f53892d9e",
 			"preview_database_id": "124c1ce7-39b5-41e0-9f6a-5e1f53892d9e",
 			"migrations_dir": "migrations"
-		},
-		{
-			"binding": "seeder",
-			"database_name": "seeder",
-			"database_id": "124c1ce7-39b5-41e0-9f6a-5e1f53892d9e",
-			"remote": true
 		}
 	],
 	"r2_buckets": [
@@ -45,11 +39,6 @@
 			"binding": "UPLOADS",
 			"bucket_name": "seeder-uploads",
 			"preview_bucket_name": "seeder-uploads"
-		},
-		{
-			"bucket_name": "seeder-uploads",
-			"binding": "seeder_uploads",
-			"remote": true
 		}
 	],
 	"vars": {
