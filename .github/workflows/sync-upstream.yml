@@ -18,7 +18,7 @@ jobs:
 
       # 把上游 main 的精确快照镜像到本仓库的 upstream 分支。
       # 不 merge 进 main:main 只保留本仓库自己的改动,由人工审查后手动合并采纳。
-      # GITHUB_TOKEN 的 push 不会触发其他 workflow,deploy.yml 也只监听 main,不会误部署。
+      # GITHUB_TOKEN 的 push 不会触发其他 workflow,不会误触发部署。
       - name: Mirror upstream/main into upstream branch
         run: |
           git remote add upstream https://github.com/danielsyauqi/Seeder.git
