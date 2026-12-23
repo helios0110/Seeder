@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Daniel Syauqi and Thaqif Rosdi
 
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Inter, IBM_Plex_Mono } from "next/font/google";
 import { BuildRefreshGuard } from "@/components/app/build-refresh-guard";
 import { Providers } from "@/app/providers";
 import {
@@ -14,21 +14,17 @@ import {
 } from "@/lib/system-settings";
 import "./globals.css";
 
-// Self-hosted fonts (app/fonts/) — no network access needed at build time,
-// so CI never fails on Google Fonts outages/rate limits. Same CSS variables
-// and weights as the previous next/font/google setup.
-const inter = localFont({
+const inter = Inter({
   variable: "--font-inter",
-  src: "./fonts/inter-var.woff2",
-  // Inter ships as a variable font covering all four weights we use.
-  weight: "300 600",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
-const plexMono = localFont({
+const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
-  src: "./fonts/ibm-plex-mono-400.woff2",
-  weight: "400",
+  subsets: ["latin"],
+  weight: ["400"],
   display: "swap",
 });
 
